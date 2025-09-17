@@ -1,25 +1,62 @@
-# Share Your Moments App 🎉📸🎶
+# ShareYourMomentsApp 💕
 
-A fun and interactive web application to **share photos, videos, audio, and messages** through a QR code. Perfect for events, gatherings, or any occasion where you want your guests to share their moments instantly! Built with **React** and **Firebase**, this app makes media sharing simple and seamless.
+A web application for special occasions where guests can share photos, videos, voice messages, and text messages. Perfect for engagements, weddings, and other memorable events.
 
----
+## ✨ Features
 
-## 🌟 Features
+- 📸 **Photo Sharing**: Upload and share photos
+- 🎥 **Video Messages**: Record and share video messages
+- 🎤 **Voice Messages**: Record audio messages
+- 💬 **Text Messages**: Send written messages
+- ☁️ **Cloud Storage**: All content stored securely in Firebase
+- 📱 **Mobile Responsive**: Works on phones, tablets, and desktops
 
-- Upload **photos, videos, audio files, and messages**.
-- Shareable **QR code** for easy access.
-- **Firebase integration** for secure storage and database.
-- Runs locally on **`localhost:3000`**.
-- Responsive and user-friendly interface.
+## 🚀 Setup
 
----
+### 1. Clone the Repository
+```bash
+git clone https://github.com/[your-username]/ShareYourMomentsApp.git
+cd ShareYourMomentsApp
+```
 
-## 🚀 Getting Started
+### 2. Firebase Setup
 
-Follow these steps to run the project locally:
+1. Go to [Firebase Console](https://console.firebase.google.com/)
+2. Create a new project
+3. Enable **Authentication** (Anonymous sign-in)
+4. Enable **Firestore Database** (test mode)
+5. Enable **Storage** (test mode)
+6. Get your config from Project Settings > General > Your apps
 
-### 1. Clone the repository
+### 3. Configure Firebase
+
+Update `firebase.js` with your Firebase config:
+
+```javascript
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+```
+
+### 4. Install Dependencies and Run
 
 ```bash
-git clone https://github.com/hiilaluyar/ShareYourMomentsApp.git
-cd ShareYourMomentsApp
+npm install
+npm start
+```
+
+The app will open in your browser automatically.
+
+## 🎯 Deployment
+
+- **Netlify**: Connect your GitHub repo for automatic deployment
+- **Firebase Hosting**: `firebase deploy`
+
+---
+
+Made with ❤️ for special moments
