@@ -1,17 +1,34 @@
+// src/index.js - Optimize Edilmiş Versiyon
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+// Firebase connection test'i arka plana al
+import { testFirebaseConnection } from './firebaseFunctions';
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+// Uygulama başlarken Firebase'i test et ama bekletme
+const initializeApp = async () => {
+  // Önce uygulamayı render et
+  const root = ReactDOM.createRoot(document.getElementById('root'));
+  root.render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+
+  // Firebase test'i arka planda yap
+  try {
+    const result = await testFirebaseConnection();
+    if (result.success) {
+      console.log('🎉 Firebase bağlantısı aktif!');
+    } else {
+      console.warn('⚠️ Firebase bağlantı sorunu:', result.error);
+    }
+  } catch (error) {
+    console.warn('⚠️ Firebase test hatası:', error);
+  }
+};
+
+// Uygulamayı hemen başlat
+initializeApp();
